@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Impresoras</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h2>Tima Studios</h2>
+
+<a href="/">Dashboard</a>
+<a href="/presupuestos">Presupuestos</a>
+<a href="/historial">Historial</a>
+<a href="/materiales">Materiales</a>
+<a href="/extras">Extras</a>
+<a href="/impresoras">Impresoras</a>
+<a href="/configuracion">Configuración</a>
+
+</div>
+
+<div class="main">
+
+<h1>Impresoras</h1>
+
+<form method="POST">
+
+<label>Nombre</label>
+<input type="text" name="nombre" required>
+
+<label>Ubicación</label>
+<input type="text" name="ubicacion" required>
+
+<button type="submit">
+Agregar Impresora
+</button>
+
+</form>
+
+<hr>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Ubicación</th>
+</tr>
+
+{% for impresora in impresoras %}
+
+<tr>
+<td>{{ impresora.id }}</td>
+<td>{{ impresora.nombre }}</td>
+<td>{{ impresora.ubicacion }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

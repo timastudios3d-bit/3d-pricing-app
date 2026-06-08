@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Presupuestos</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Tima Studios</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/presupuestos">Presupuestos</a>
+    <a href="/historial">Historial</a>
+    <a href="/materiales">Materiales</a>
+    <a href="/extras">Extras</a>
+    <a href="/impresoras">Impresoras</a>
+    <a href="/configuracion">Configuración</a>
+
+</div>
+
+<div class="main">
+
+<h1>Nuevo Presupuesto</h1>
+
+<label>Impresora</label>
+
+<select id="impresora">
+
+{% for impresora in impresoras %}
+
+<option value="{{ impresora.id }}">
+    {{ impresora.nombre }} - {{ impresora.ubicacion }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<div class="form-card">
+
+<label>Material</label>
+
+<select id="material">
+
+{% for material in materiales %}
+
+<option value="{{ material.precio_kg }}">
+    {{ material.nombre }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Gramos</label>
+<input type="number" id="gramos">
+
+<label>Horas</label>
+<input type="number" id="horas" step="0.1">
+
+<label>Extras</label>
+
+<div class="extras-box">
+
+{% for extra in extras %}
+
+<label>
+    <input
+        type="checkbox"
+        class="extra-check"
+        value="{{ extra.precio }}"
+    >
+    {{ extra.nombre }} (+{{ extra.precio }} USD)
+</label>
+
+<br>
+
+{% endfor %}
+
+</div>
+
+<label>Ganancia %</label>
+<input type="number" id="ganancia" value="50">
+
+<button onclick="calcular()">Calcular</button>
+
+<button onclick="guardarPresupuesto()">
+    Guardar Presupuesto
+</button>
+
+</div>
+
+<div class="resultado">
+
+<h2>Resultado</h2>
+
+<p id="usd">USD: 0</p>
+<p id="uyu">UYU: 0</p>
+<p id="redondeado">Precio sugerido: 0</p>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

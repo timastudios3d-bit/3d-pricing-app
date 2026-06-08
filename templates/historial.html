@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Historial</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h2>Tima Studios</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/presupuestos">Presupuestos</a>
+    <a href="/historial">Historial</a>
+    <a href="/materiales">Materiales</a>
+    <a href="/extras">Extras</a>
+    <a href="/impresoras">Impresoras</a>
+    <a href="/configuracion">Configuración</a>
+
+</div>
+
+<div class="main">
+
+<h1>Historial de Presupuestos</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Fecha</th>
+    <th>Impresora</th>
+    <th>Material</th>
+    <th>Gramos</th>
+    <th>Horas</th>
+    <th>USD</th>
+    <th>UYU</th>
+</tr>
+
+{% for presupuesto in presupuestos %}
+
+<tr>
+    <td>{{ presupuesto.id }}</td>
+    <td>{{ presupuesto.fecha }}</td>
+    <td>{{ presupuesto.impresora }}</td>
+    <td>{{ presupuesto.material }}</td>
+    <td>{{ presupuesto.gramos }}</td>
+    <td>{{ presupuesto.horas }}</td>
+    <td>{{ presupuesto.total_usd }}</td>
+    <td>{{ presupuesto.total_uyu }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
