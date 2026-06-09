@@ -13,9 +13,21 @@ with app.app_context():
     db.create_all()
 
 
-@app.route("/")
-def dashboard():
-    return render_template("dashboard.html")
+@app.route("/", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+
+        usuario = request.form["usuario"]
+        password = request.form["password"]
+
+        if usuario == "mauro" and password == "mauro.tima":
+            return redirect("/presupuestos")
+
+        if usuario == "thiago" and password == "thiago.tima":
+            return redirect("/presupuestos")
+
+    return render_template("login.html")
 
 
 @app.route("/historial")
